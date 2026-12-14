@@ -118,8 +118,7 @@ const emit = defineEmits<{
 const {
   pacType,
   name,
-  pacRawHtmlValue,
-  pacViewHtmlValue,
+  pacViewValue,
   isRetrievingPacView,
   isFailedFetchingPacView,
   color,
@@ -138,21 +137,13 @@ pacType.value = getPacType(props.pac)
 updatePacRawValue(getPacValue(props.pac) ?? undefined)
 
 const editorContent = computed({
-  get: () => {
-    return pacRawHtmlValue.value
-  },
-  set: () => {
-    updatePacRawValue(editor.value?.getText())
-  },
+  get: () => pacValue.value,
+  set: (value: string) => updatePacRawValue(value),
 })
 
 const viewerContent = computed({
-  get: () => {
-    return pacViewHtmlValue.value
-  },
-  set: () => {
-    updatePacViewValue(viewer.value?.getText())
-  },
+  get: () => pacViewValue.value,
+  set: (value: string) => updatePacViewValue(value),
 })
 
 const colorOptions = [null, ...colors]

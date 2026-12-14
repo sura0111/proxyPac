@@ -1,4 +1,4 @@
-import { createBounce, getCodeWithPreWrapper } from '@packages/popup/lib'
+import { createBounce } from '@packages/popup/lib'
 import { type Color, PacType, pacDefaultValues } from '@packages/popup/constants'
 import { ref, watch, computed } from 'vue'
 import { setProxy } from '@packages/popup/utils'
@@ -61,23 +61,13 @@ export const usePacConfigService = async () => {
   }
 
   const updatePacViewValue = (value?: string | undefined) => {
-    pacRawValues.value[pacType.value] = value?.trim() ?? ''
+    pacViewValue.value = value?.trim() ?? ''
   }
 
   const pacRawValue = computed(() => {
     return pacRawValues.value[pacType.value]
   })
 
-  const pacRawHtmlValue = computed(() => {
-    if (pacType.value === 0) {
-      return pacRawValue.value
-    }
-    return getCodeWithPreWrapper(pacRawValue.value)
-  })
-
-  const pacViewHtmlValue = computed(() => {
-    return getCodeWithPreWrapper(pacViewValue.value)
-  })
 
   watch(pacRawValue, () => {
     if (pacType.value === PacType.url && /^https?:\/\//.test(pacRawValue.value)) {
@@ -106,8 +96,7 @@ export const usePacConfigService = async () => {
     pacType,
     pacValue: pacRawValue,
     color,
-    pacRawHtmlValue,
-    pacViewHtmlValue,
+    pacViewValue,
     isRetrievingPacView,
     isFailedFetchingPacView,
     hasPac: pacService.hasPac,

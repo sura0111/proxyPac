@@ -79,7 +79,17 @@ export const usePacService = async () => {
     pacs.value = [...pacs.value, pac]
   }
 
+  // The active PAC is stored as a snapshot; keep it in step with the list, otherwise
+  // re-applying it (pages/index.vue) writes the stale copy back over the edit (issue #9).
+  const syncActivePac = (newPac: NewPac, previousName: string) => {
+    if (pac.value.name === previousName) {
+      pac.value = { ...newPac, selectedAt: pac.value.selectedAt ?? newPac.selectedAt }
+    }
+  }
+
   const editPac = async (newPac: NewPac, oldData?: Pac) => {
+    syncActivePac(newPac, oldData?.name ?? newPac.name)
+
     if (oldData?.name && newPac.name !== oldData.name) {
       const deleteIndex = getPacIndex(oldData.name)
 

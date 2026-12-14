@@ -1,13 +1,18 @@
-import { CodeBlock, Document, Placeholder, Text } from '@packages/popup/lib/tiptap'
+import { CodeBlock, Document, Placeholder, Text, getCodeWithPreWrapper } from '@packages/popup/lib'
 import { Editor, type EditorOptions } from '@tiptap/vue-3'
 import { type Ref, onMounted, onUnmounted, ref, watch } from 'vue'
 
-export const useTiptapService = (content: Ref<string>, options?: Partial<EditorOptions>) => {
+/**
+ * Binds a code-block editor to a plain-text ref.
+ * Comparison is text-to-text: comparing HTML breaks on escaping (`&` vs `&amp;`) and
+ * resets the caret to the end on every keystroke (issue #8).
+ */
+export const useTiptapService = (text: Ref<string>, options?: Partial<EditorOptions>) => {
   const editor: Ref<Editor | null> = ref(null)
 
   onMounted(() => {
     editor.value = new Editor({
-      content: content.value,
+      content: getCodeWithPreWrapper(text.value),
       extensions: [
         Document,
         Text,
@@ -24,7 +29,7 @@ export const useTiptapService = (content: Ref<string>, options?: Partial<EditorO
       ],
       ...options,
       onUpdate: (props) => {
-        content.value = editor.value?.getHTML() ?? ''
+        text.value = props.editor.getText()
         options?.onUpdate?.(props)
       },
     })
@@ -35,10 +40,9 @@ export const useTiptapService = (content: Ref<string>, options?: Partial<EditorO
     editor.value = null
   })
 
-  watch(content, () => {
-    // TODO: improve - remove replaceAll
-    if (editor.value?.getHTML().trim().replaceAll(' class="hljs"', '') !== content.value.trim()) {
-      editor.value?.commands.setContent(content.value.trim())
+  watch(text, (value) => {
+    if (editor.value && editor.value.getText().trim() !== value.trim()) {
+      editor.value.commands.setContent(getCodeWithPreWrapper(value.trim()))
     }
   })
 

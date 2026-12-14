@@ -12,6 +12,7 @@ interface MockState {
   proxy: ProxyDetails
   runtimeLastError: RuntimeError
   storage: Record<string, unknown>
+  syncStorage: Record<string, unknown>
   proxyErrorListeners: Array<(details: chrome.proxy.ErrorDetails) => void>
 }
 
@@ -19,6 +20,7 @@ const state: MockState = {
   proxy: undefined,
   runtimeLastError: undefined,
   storage: {},
+  syncStorage: {},
   proxyErrorListeners: [],
 }
 
@@ -28,6 +30,7 @@ export const resetChromeMock = () => {
   state.proxy = undefined
   state.runtimeLastError = undefined
   state.storage = {}
+  state.syncStorage = {}
   state.proxyErrorListeners = []
 }
 
@@ -78,6 +81,16 @@ globalThis.chrome = {
       }),
       get: vi.fn(async (key: string) => ({ [key]: state.storage[key] })),
     },
+    sync: {
+      set: vi.fn(async (items: Record<string, unknown>) => {
+        Object.assign(state.syncStorage, items)
+      }),
+      get: vi.fn(async (key: string) => ({ [key]: state.syncStorage[key] })),
+      onChanged: { addListener: vi.fn() },
+    },
+  },
+  tabs: {
+    reload: vi.fn(),
   },
   i18n: {
     getMessage: vi.fn((key: string) => `__${key}__`),
