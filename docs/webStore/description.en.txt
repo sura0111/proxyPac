@@ -1,0 +1,38 @@
+Save and switch between multiple Proxy Auto-Config (PAC) profiles with one click. Tag, sort, and organize unlimited PACs.
+
+Proxy Pac Switcher lets you set Chrome's proxy from a PAC URL or from PAC text you write yourself, and switch between your PACs instantly.
+
+FEATURES
+- Unlimited PAC profiles: add each one as a URL or as text.
+- One-click switching from the popup, including "System Default" to turn the proxy off.
+- Bypass list: sites you add always connect directly, whichever PAC is active. "example.com" also covers its subdomains; wildcards like "*.local" work too.
+- Toolbar badge: the icon shows the active PAC's initial in its tag colour, and "OFF" on sites in the bypass list.
+- PAC check: a PAC is verified before it is saved, so a broken script is caught early.
+- Built-in editor with syntax highlighting for text PACs, and a read-only preview of PACs loaded from a URL.
+- Colour tags, sorting (recently used or alphabetical), and icon or list view.
+- Shows your current public IP address.
+- Light, dark, and system themes.
+- Available in English and Japanese.
+
+HOW TO USE
+1. Open the extension and go to Settings.
+2. Click "New PAC", enter a name, and add a PAC URL or PAC text.
+3. Choose the PAC in the Switcher tab. Choose "System Default" to stop using a proxy.
+
+CHANGELOG
+
+0.3.0
+- Bypass list: sites you add in Settings always connect directly, whichever PAC is active. "example.com" also covers its subdomains; wildcards like "*.local" work too.
+- Toolbar badge: the extension icon shows the active PAC's initial in its tag colour, "OFF" on sites in the bypass list, and nothing for System Default.
+- Fixed: pasting multi-line code into the PAC editor no longer splits it into separate blocks.
+- Fixed: a PAC can be saved even when its proxy server is unreachable; only a broken PAC script blocks saving.
+- Fixed: the cursor no longer jumps to the end while typing in a text PAC.
+- Fixed: changes to the active PAC are saved without switching to System Default first, and renaming it keeps it active.
+
+0.2.5
+- PAC check: verifies that a PAC configuration is valid before it is saved.
+- Shows your current public IP address.
+
+0.2.4
+- Added a BirdProxies referral link.
+- Updated internal libraries.
