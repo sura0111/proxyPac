@@ -1,4 +1,5 @@
-import { CodeBlock, Document, Placeholder, Text, getCodeWithPreWrapper } from '@packages/popup/lib'
+import { getCodeWithPreWrapper } from '@packages/popup/lib'
+import { CodeBlock, Document, Placeholder, Text } from '@packages/popup/lib/tiptap'
 import { Editor, type EditorOptions } from '@tiptap/vue-3'
 import { type Ref, onMounted, onUnmounted, ref, watch } from 'vue'
 

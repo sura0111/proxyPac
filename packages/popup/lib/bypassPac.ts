@@ -15,6 +15,24 @@ export const parseBypassList = (text: string): string[] => {
   return [...new Set(entries)]
 }
 
+// shExpMatch semantics: `*` = any run of characters, `?` = one character.
+const wildcardToRegExp = (pattern: string) => {
+  const source = pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')
+  return new RegExp(`^${source}$`)
+}
+
+/** The same rules the wrapped PAC applies, for code that needs the answer outside the PAC. */
+export const isHostBypassed = (host: string, bypassList: string[]): boolean => {
+  const target = host.toLowerCase()
+
+  return bypassList.some((entry) => {
+    if (bypassWildcardPattern.test(entry)) {
+      return wildcardToRegExp(entry).test(target)
+    }
+    return target === entry || target.endsWith(`.${entry}`)
+  })
+}
+
 /**
  * Wraps a PAC script so that bypassed hosts return DIRECT before the user's PAC runs.
  * - `example.com`   → example.com and every subdomain
