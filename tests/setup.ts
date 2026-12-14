@@ -86,6 +86,9 @@ globalThis.chrome = {
         Object.assign(state.storage, items)
       }),
       get: vi.fn(async (key: string) => ({ [key]: state.storage[key] })),
+      remove: vi.fn(async (key: string) => {
+        delete state.storage[key]
+      }),
     },
     sync: {
       set: vi.fn(async (items: Record<string, unknown>) => {
