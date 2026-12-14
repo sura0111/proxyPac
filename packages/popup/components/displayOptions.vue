@@ -6,10 +6,9 @@
         <VTooltip v-for="config in displayTypeConfigs" :key="config.type" location="bottom">
           <template #activator="{ props }">
             <VBtn
-              v-bind="props"
+              v-bind="{ ...props, ...getSelectedColor(config.type === displayType) }"
               icon
               class="displayOptions__button"
-              :color="config.type === displayType ? 'primary' : undefined"
               @click="displayType = config.type"
             >
               <VIcon :icon="config.icon"></VIcon>
@@ -25,10 +24,9 @@
         <VTooltip v-for="config in sortTypeConfigs" :key="config.type" location="bottom">
           <template #activator="{ props }">
             <VBtn
-              v-bind="props"
+              v-bind="{ ...props, ...getSelectedColor(config.type === sortType) }"
               icon
               class="displayOptions__button"
-              :color="config.type === sortType ? 'primary' : undefined"
               @click="sortType = config.type"
             >
               <VIcon :icon="config.icon"></VIcon>
@@ -47,6 +45,9 @@ import { useDisplayOptionsService } from '@packages/popup/services'
 import { sortTypeConfigs, displayTypeConfigs } from '@packages/popup/config'
 
 const { displayType, sortType } = useDisplayOptionsService()
+
+// Vuetify's VBtn `color` no longer accepts undefined, so only bind it when selected.
+const getSelectedColor = (isSelected: boolean) => (isSelected ? { color: 'primary' } : {})
 </script>
 
 <style lang="scss" scoped>

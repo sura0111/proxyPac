@@ -33,7 +33,7 @@ const tooltip = computed(() => {
 
 <style lang="scss" scoped>
 .ipIndicator {
-  cursor: pointer;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 </style>
