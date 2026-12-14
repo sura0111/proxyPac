@@ -29,6 +29,17 @@ export const useTiptapService = (text: Ref<string>, options?: Partial<EditorOpti
         }),
       ],
       ...options,
+      editorProps: {
+        ...options?.editorProps,
+        // Paste as plain text: HTML from web pages arrives as <p> per line, which
+        // would otherwise be split into separate code blocks.
+        handlePaste: (view, event, slice) => {
+          const clipboardText = event.clipboardData?.getData('text/plain') ?? ''
+          const pastedText = clipboardText !== '' ? clipboardText : slice.content.textBetween(0, slice.content.size, '\n')
+          view.dispatch(view.state.tr.insertText(pastedText).scrollIntoView())
+          return true
+        },
+      },
       onUpdate: (props) => {
         text.value = props.editor.getText()
         options?.onUpdate?.(props)
