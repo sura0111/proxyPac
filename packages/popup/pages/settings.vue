@@ -13,12 +13,15 @@
         </PacItem>
       </vCol>
     </vRow>
+    <div><vDivider class="my-4"></vDivider></div>
+    <BypassList></BypassList>
   </VContainer>
 </template>
 
 <script setup lang="ts">
 import { usePacService, useRouterService } from '@packages/popup/services'
 import PacItem from '@packages/popup/components/pacItem.vue'
+import BypassList from '@packages/popup/components/bypassList.vue'
 import { dictionary } from '@packages/popup/constants'
 
 const { sortedPacs } = await usePacService()

@@ -21,5 +21,8 @@
   "editPacConfiguration": { "message": "Edit PAC configuration" },
   "bannerTextLabel": { "message": "Need residential proxies? Try BirdProxies." },
   "bannerActionsLabel": { "message": "Get Offer" },
-  "pacValidationFailed": { "message": "PAC validation failed" }
+  "pacValidationFailed": { "message": "PAC validation failed" },
+  "bypassList": { "message": "Bypass list" },
+  "bypassListHint": { "message": "One domain per line. These hosts always connect directly, whichever PAC is active. example.com also covers its subdomains; wildcards like *.local work too." },
+  "bypassListSaved": { "message": "Saved and applied" }
 }
