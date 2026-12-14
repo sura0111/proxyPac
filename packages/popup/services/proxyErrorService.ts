@@ -2,6 +2,8 @@
 // (writes lastProxyError to chrome.storage.local) and the popup form that
 // validates PACs before saving. No reactive state — caller polls at save time.
 
+import { mandatoryPacFailedError, pacScriptErrorPrefix } from '@packages/popup/constants'
+
 export interface ProxyErrorRecord {
   error: string
   details: string
@@ -14,6 +16,11 @@ const STORAGE_KEY = 'lastProxyError'
 export const getLastProxyError = async (): Promise<ProxyErrorRecord | null> => {
   const result = await chrome.storage.local.get(STORAGE_KEY)
   return (result[STORAGE_KEY] as ProxyErrorRecord | undefined) ?? null
+}
+
+/** True when the PAC script itself failed, as opposed to the proxy server being unreachable. */
+export const isPacScriptError = (record: ProxyErrorRecord): boolean => {
+  return record.error.startsWith(pacScriptErrorPrefix) || record.error === mandatoryPacFailedError
 }
 
 export const clearLastProxyError = async (): Promise<void> => {

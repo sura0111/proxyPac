@@ -1,3 +1,14 @@
+## [0.3.0] - 2026-12-14
+
+### Added
+- Bypass list: hosts listed in Settings always connect directly, whichever PAC is active (#5). `example.com` also covers its subdomains; wildcards like `*.local` work too.
+- Toolbar badge: the extension icon shows the active PAC's initial in its tag colour, `OFF` on sites in the bypass list, and nothing for System Default.
+
+### Fixed
+- Pasting multi-line code into the PAC editor no longer splits it into separate blocks.
+- A PAC can be saved even when its proxy server is unreachable; only broken PAC scripts block saving.
+- Removed a duplicate copy of prosemirror-model that triggered a tiptap warning in the editor.
+
 ## [0.2.6] - 2026-12-14
 
 ### Fixed

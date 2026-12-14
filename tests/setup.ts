@@ -13,6 +13,8 @@ interface MockState {
   runtimeLastError: RuntimeError
   storage: Record<string, unknown>
   syncStorage: Record<string, unknown>
+  tabs: chrome.tabs.Tab[]
+  badges: Record<number, { text?: string, color?: string }>
   proxyErrorListeners: Array<(details: chrome.proxy.ErrorDetails) => void>
 }
 
@@ -21,6 +23,8 @@ const state: MockState = {
   runtimeLastError: undefined,
   storage: {},
   syncStorage: {},
+  tabs: [],
+  badges: {},
   proxyErrorListeners: [],
 }
 
@@ -31,6 +35,8 @@ export const resetChromeMock = () => {
   state.runtimeLastError = undefined
   state.storage = {}
   state.syncStorage = {}
+  state.tabs = []
+  state.badges = {}
   state.proxyErrorListeners = []
 }
 
@@ -80,17 +86,34 @@ globalThis.chrome = {
         Object.assign(state.storage, items)
       }),
       get: vi.fn(async (key: string) => ({ [key]: state.storage[key] })),
+      remove: vi.fn(async (key: string) => {
+        delete state.storage[key]
+      }),
     },
     sync: {
       set: vi.fn(async (items: Record<string, unknown>) => {
         Object.assign(state.syncStorage, items)
       }),
-      get: vi.fn(async (key: string) => ({ [key]: state.syncStorage[key] })),
+      get: vi.fn(async (keys: string | string[]) =>
+        Object.fromEntries([keys].flat().map((key) => [key, state.syncStorage[key]])),
+      ),
       onChanged: { addListener: vi.fn() },
     },
   },
   tabs: {
     reload: vi.fn(),
+    query: vi.fn(async () => state.tabs),
+    get: vi.fn(async (tabId: number) => state.tabs.find(({ id }) => id === tabId)),
+    onActivated: { addListener: vi.fn() },
+    onUpdated: { addListener: vi.fn() },
+  },
+  action: {
+    setBadgeText: vi.fn(async ({ tabId, text }: { tabId: number, text: string }) => {
+      state.badges[tabId] = { ...state.badges[tabId], text }
+    }),
+    setBadgeBackgroundColor: vi.fn(async ({ tabId, color }: { tabId: number, color: string }) => {
+      state.badges[tabId] = { ...state.badges[tabId], color }
+    }),
   },
   i18n: {
     getMessage: vi.fn((key: string) => `__${key}__`),

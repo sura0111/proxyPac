@@ -24,4 +24,7 @@ export const dictionary = {
   bannerTextLabel: chrome.i18n.getMessage('bannerTextLabel'),
   bannerActionsLabel: chrome.i18n.getMessage('bannerActionsLabel'),
   pacValidationFailed: chrome.i18n.getMessage('pacValidationFailed'),
+  bypassList: chrome.i18n.getMessage('bypassList'),
+  bypassListHint: chrome.i18n.getMessage('bypassListHint'),
+  bypassListSaved: chrome.i18n.getMessage('bypassListSaved'),
 }

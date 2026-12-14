@@ -1,9 +1,9 @@
 import { createBounce } from '@packages/popup/lib'
 import { type Color, PacType, pacDefaultValues } from '@packages/popup/constants'
 import { ref, watch, computed } from 'vue'
-import { setProxy } from '@packages/popup/utils'
-import { clearLastProxyError, formatProxyError, getLastProxyError } from './proxyErrorService'
+import { clearLastProxyError, formatProxyError, getLastProxyError, isPacScriptError } from './proxyErrorService'
 import { usePacService } from './pacService'
+import { applyPac } from './bypassService'
 
 // Apply the PAC to Chrome, force it to actually execute once, and read back
 // any error the service worker recorded. Returns ok:false with a user-friendly
@@ -17,8 +17,8 @@ export const validateAndApplyPac = async (pacValue: string): Promise<ValidatePac
   // 1. Clear any prior error so we only read fresh ones.
   await clearLastProxyError()
 
-  // 2. Apply. setProxy already checks chrome.runtime.lastError → catches syntax issues.
-  const applyResult = await setProxy(pacValue)
+  // 2. Apply (with the bypass list). setProxy already checks chrome.runtime.lastError → catches syntax issues.
+  const applyResult = await applyPac(pacValue)
   if (!applyResult.ok) {
     return { ok: false, error: applyResult.error }
   }
@@ -36,9 +36,10 @@ export const validateAndApplyPac = async (pacValue: string): Promise<ValidatePac
   // 4. Give the SW a moment to receive onProxyError and write to storage.
   await new Promise((resolve) => setTimeout(resolve, PAC_EVAL_WAIT_MS))
 
-  // 5. Read what the SW captured.
+  // 5. Read what the SW captured. Only a broken PAC blocks saving: an unreachable
+  //    proxy (ERR_PROXY_CONNECTION_FAILED) is a network problem, not a PAC problem.
   const captured = await getLastProxyError()
-  if (captured) {
+  if (captured && isPacScriptError(captured)) {
     return { ok: false, error: formatProxyError(captured) }
   }
 

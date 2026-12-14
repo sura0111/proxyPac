@@ -23,5 +23,8 @@
   "editPacConfiguration": { "message": "PAC設定変更" },
   "bannerTextLabel": { "message": "レジデンシャルプロキシならBirdProxies" },
   "bannerActionsLabel": { "message": "特典を見る" },
-  "pacValidationFailed": { "message": "PAC検証エラー" }
+  "pacValidationFailed": { "message": "PAC検証エラー" },
+  "bypassList": { "message": "除外リスト" },
+  "bypassListHint": { "message": "1行に1ドメイン。どのPACを使っていても、ここにあるホストは常に直接接続します。example.com はサブドメインも含みます。*.local のようなワイルドカードも使えます。" },
+  "bypassListSaved": { "message": "保存して適用しました" }
 }
